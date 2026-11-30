@@ -1,0 +1,26 @@
+# dependencies
+node_modules
+
+# build output
+.next
+out
+
+# environment variables (never commit)
+.env
+.env*.local
+.env.local
+.env.development.local
+.env.production.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode
