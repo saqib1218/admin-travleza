@@ -21,19 +21,19 @@ type Application = {
   created_at: string;
 };
 
-const STATUSES = [
-  { value: "submitted", label: "Submitted" },
-  { value: "in_review", label: "In review" },
-  { value: "processing", label: "Processing" },
-  { value: "approved", label: "Approved" },
-  { value: "rejected", label: "Rejected" },
-];
-
 const PAYMENT_STATUSES = [
   { value: "unpaid", label: "Unpaid" },
   { value: "paid", label: "Paid" },
   { value: "refunded", label: "Refunded" },
 ];
+
+const statusStyles: Record<string, string> = {
+  submitted: "bg-blue-100 text-blue-800",
+  in_review: "bg-amber-100 text-amber-800",
+  processing: "bg-purple-100 text-purple-800",
+  approved: "bg-green-100 text-green-800",
+  rejected: "bg-red-100 text-red-800",
+};
 
 const paymentStyles: Record<string, string> = {
   unpaid: "bg-gray-100 text-gray-700",
@@ -114,9 +114,6 @@ export default function ApplicationDetailPage() {
     );
   }
 
-  const selectCls =
-    "h-9 appearance-none rounded-lg border border-gray-200 bg-white pl-3 pr-8 text-[12px] font-semibold text-[#0B2545] outline-none focus:border-[#0B2545] disabled:opacity-50";
-
   return (
     <div>
       <Link
@@ -134,20 +131,13 @@ export default function ApplicationDetailPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <select
-            value={app.status}
-            disabled={saving === "status"}
-            onChange={(e) =>
-              patch("status", { status: e.target.value }, "status")
-            }
-            className={selectCls}
+          <span
+            className={`inline-block rounded-full px-3 py-1.5 text-[12px] font-semibold capitalize ${
+              statusStyles[app.status] || "bg-gray-100 text-gray-700"
+            }`}
           >
-            {STATUSES.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
-            ))}
-          </select>
+            {app.status.replace("_", " ")}
+          </span>
           {confirming ? (
             <div className="flex items-center gap-2">
               <button
